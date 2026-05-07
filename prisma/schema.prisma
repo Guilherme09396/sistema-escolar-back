@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Responsavel {
+  id        String   @id @default(uuid())
+  nome      String
+  telefone  String
+  email     String   @unique
+
+  alunos    Aluno[]
+}
+
+model Aluno {
+  id               String       @id @default(uuid())
+  nome             String
+  dataNascimento   DateTime
+
+  matricula        String       @unique
+  anoMatricula     Int
+
+  responsavelId    String
+  responsavel      Responsavel  @relation(fields: [responsavelId], references: [id])
+}
