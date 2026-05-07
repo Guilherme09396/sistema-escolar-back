@@ -1,5 +1,33 @@
+import { responsavelSchema } from "../schemas/responsavelSchema.js";
 export class ResponsavelController {
-  static async index(req, res) {
-    res.status(201).send("Olá mundo! Controller")
+  responsavelService;
+
+  constructor(responsavelService) {
+    this.responsavelService = responsavelService
+  }
+
+  create = async (req, res) => {
+    try {
+      const { nome, email, telefone } = req.body;
+      const data = { nome, email, telefone }
+      const validation = responsavelSchema.safeParse(req.body)
+
+      if (!validation.success) {
+        return res.status(400).json({
+          errors: validation.error.flatten().fieldErrors
+        })
+      }
+
+      const existeEmail = await this.responsavelService.findByEmail(email)
+      if (existeEmail) {
+        return res.status(400).json({ error: "E-mail já cadastrado" })
+      }
+
+
+      const resultado = await this.responsavelService.create({ nome, email, telefone })
+      return res.status(201).json(resultado)
+    } catch (error) {
+      return res.status(400).json({ error })
+    }
   }
 }
