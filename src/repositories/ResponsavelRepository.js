@@ -12,4 +12,13 @@ export class ResponsavelRepository {
   async findAll() {
     return await prisma.responsavel.findMany();
   }
+
+  async findById(id) {
+    const resultado = await prisma.responsavel.findUnique({
+      where: { id },
+      include: { alunos: true }
+    })
+
+    return resultado
+  }
 }

@@ -19,4 +19,9 @@ export class ResponsavelService {
     const resultado = await this.responsavelRepository.findAll();
     return resultado;
   }
+
+  findById = async (id) => {
+    const resultado = await this.responsavelRepository.findById(id);
+    return resultado;
+  }
 }

@@ -8,6 +8,7 @@ const alunoService = new AlunoService(alunoRepository);
 const alunoController = new AlunoController(alunoService);
 
 router.get("/", alunoController.index)
-router.post("/", alunoController.create)
+router.get("/ano", alunoController.buscaPorAno)
+router.post("/criar", alunoController.criar)
 
 module.exports = router;

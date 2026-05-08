@@ -9,17 +9,18 @@ export class AlunoController {
   }
 
   index = async (req, res) => {
-    criaMatricula()
-    let { anoMatricula } = req.query;
-    if (anoMatricula !== "all") {
-      anoMatricula = parseInt(anoMatricula)
-    }
-
-    const { anosDisponiveis, alunos } = await this.alunoService.findAll(anoMatricula)
+    const { anosDisponiveis, alunos } = await this.alunoService.findAll()
     return res.status(200).json({ anosDisponiveis, alunos })
   }
 
-  create = async (req, res) => {
+  buscaPorAno = async (req, res) => {
+    let { anoMatricula } = req.query;
+
+    const { anosDisponiveis, alunos } = await this.alunoService.findByAno(anoMatricula)
+    return res.status(200).json({ anosDisponiveis, alunos })
+  }
+
+  criar = async (req, res) => {
     const { nome, dataNascimento, responsavelId } = req.body;
 
     const validation = alunoSchema.safeParse(req.body)

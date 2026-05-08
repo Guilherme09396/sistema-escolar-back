@@ -8,6 +8,7 @@ const responsavelService = new ResponsavelService(responsavelRepository);
 const responsavelController = new ResponsavelController(responsavelService);
 
 router.get("/", responsavelController.findAll)
-router.post("/", responsavelController.create)
+router.post("/criar", responsavelController.create)
+router.get("/:id", responsavelController.findById)
 
 module.exports = router;

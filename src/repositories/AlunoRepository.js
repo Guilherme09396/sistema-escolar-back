@@ -10,7 +10,12 @@ export class AlunoRepository {
   }
 
   async findAll() {
-    return await prisma.aluno.findMany();
+    return await prisma.aluno.findMany({
+      include: {
+        responsavel: true
+      },
+      orderBy: [{ anoMatricula: "desc" }, { matricula: "desc" }]
+    });
   }
 
   async findByAno(anoMatricula) {

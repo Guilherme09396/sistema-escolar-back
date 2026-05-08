@@ -7,12 +7,16 @@ export class AlunoService {
     this.alunoRepository = alunoRepository
   }
 
-  findAll = async (anoMatricula) => {
-    if (anoMatricula == 'all') {
-      return await this.alunoRepository.findAll();
-    }
+  findAll = async () => {
     const anosDisponiveis = await this.anosDisponiveisMatricula()
-    const alunos = await this.alunoRepository.findByAno(anoMatricula);
+    const alunos = await this.alunoRepository.findAll();
+
+    return { anosDisponiveis, alunos }
+  }
+
+  findByAno = async (anoMatricula) => {
+    const anosDisponiveis = await this.anosDisponiveisMatricula()
+    const alunos = await this.alunoRepository.findByAno(Number(anoMatricula));
 
     return { anosDisponiveis, alunos }
   }
