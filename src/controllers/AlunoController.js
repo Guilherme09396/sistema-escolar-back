@@ -30,6 +30,7 @@ export class AlunoController {
       })
     }
 
-    const resultado = this.alunoService.create({ nome, dataNascimento, responsavelId })
+    const aluno = await this.alunoService.create({ nome, dataNascimento, responsavelId })
+    return res.status(201).json({ aluno })
   }
 }

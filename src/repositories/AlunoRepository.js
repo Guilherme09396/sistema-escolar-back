@@ -2,7 +2,7 @@ import { prisma } from "../prisma/client.js";
 
 export class AlunoRepository {
   async create(data) {
-    return await prisma.responsavel.create({ data })
+    return await prisma.aluno.create({ data })
   }
 
   async findByEmail(email) {

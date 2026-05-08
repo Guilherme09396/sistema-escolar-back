@@ -1,3 +1,5 @@
+import { criaMatricula } from "../utils/criarMatricula.js";
+
 export class AlunoService {
   alunoRepository;
 
@@ -16,7 +18,10 @@ export class AlunoService {
   }
 
   create = async (data) => {
-    const resultado = await this.alunoRepository.create(data)
+    const matriculaAtual = await criaMatricula();
+    let [_, anoMatricula] = matriculaAtual.split("/");
+    anoMatricula = parseInt(anoMatricula)
+    const resultado = await this.alunoRepository.create({ ...data, matricula: matriculaAtual, anoMatricula })
     return resultado;
   }
 
