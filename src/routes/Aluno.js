@@ -10,5 +10,6 @@ const alunoController = new AlunoController(alunoService);
 router.get("/", alunoController.index)
 router.get("/ano", alunoController.buscaPorAno)
 router.post("/criar", alunoController.criar)
+router.delete("/deletar/:id", alunoController.deletar)
 
 module.exports = router;

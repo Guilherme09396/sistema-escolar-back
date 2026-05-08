@@ -34,4 +34,15 @@ export class AlunoController {
     const aluno = await this.alunoService.create({ nome, dataNascimento, responsavelId })
     return res.status(201).json({ aluno })
   }
+
+  deletar = async (req, res) => {
+    const { id } = req.params;
+
+    try {
+      const resultado = await this.alunoService.deletarAlunoPorId(id);
+      return res.status(200).json({ resultado })
+    } catch (error) {
+      return res.status(400).json({ error })
+    }
+  }
 }

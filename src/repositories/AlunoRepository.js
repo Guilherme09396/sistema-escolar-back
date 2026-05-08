@@ -35,4 +35,10 @@ export class AlunoRepository {
   async anosDisponiveisMatricula() {
     return await prisma.$queryRaw`SELECT anoMatricula FROM aluno GROUP BY anoMatricula`
   }
+
+  async deletarAluno(id) {
+    return await prisma.aluno.delete({
+      where: { id }
+    })
+  }
 }

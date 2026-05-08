@@ -39,4 +39,8 @@ export class AlunoService {
 
     return anosDisponiveis;
   }
+
+  deletarAlunoPorId = async (id) => {
+    const resultado = await this.alunoRepository.deletarAluno(id);
+  }
 }
