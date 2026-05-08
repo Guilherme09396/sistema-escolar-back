@@ -14,4 +14,9 @@ export class ResponsavelService {
     const result = await this.responsavelRepository.findByEmail(email);
     return result;
   }
+
+  findAll = async () => {
+    const resultado = await this.responsavelRepository.findAll();
+    return resultado;
+  }
 }

@@ -8,4 +8,8 @@ export class ResponsavelRepository {
   async findByEmail(email) {
     return await prisma.responsavel.findUnique({ where: { email } })
   }
+
+  async findAll() {
+    return await prisma.responsavel.findMany();
+  }
 }

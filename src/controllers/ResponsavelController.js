@@ -30,4 +30,9 @@ export class ResponsavelController {
       return res.status(400).json({ error })
     }
   }
+
+  findAll = async (req, res) => {
+    const responsaveis = await this.responsavelService.findAll();
+    return res.status(200).json({ responsaveis })
+  }
 }

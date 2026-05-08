@@ -15,7 +15,10 @@ export class AlunoRepository {
 
   async findByAno(anoMatricula) {
     return await prisma.aluno.findMany({
-      where: { anoMatricula }
+      where: { anoMatricula },
+      include: {
+        responsavel: true
+      }
     });
   }
 
